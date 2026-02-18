@@ -24,9 +24,9 @@ def main() -> None:
     velib_status = velib.fetch_station_status()
     meteo = weather.fetch_daily_paris(run_date)
 
-    upload_json(args.bucket, f"source=velib/feed=station_information/date={run_date}/raw.json", velib_info)
-    upload_json(args.bucket, f"source=velib/feed=station_status/date={run_date}/raw.json", velib_status)
-    upload_json(args.bucket, f"source=weather/feed=daily/date={run_date}/raw.json", meteo)
+    upload_json(args.project, args.bucket, f"source=velib/feed=station_information/date={run_date}/raw.json", velib_info)
+    upload_json(args.project, args.bucket, f"source=velib/feed=station_status/date={run_date}/raw.json", velib_status)
+    upload_json(args.project, args.bucket, f"source=weather/feed=daily/date={run_date}/raw.json", meteo)
 
     
 
